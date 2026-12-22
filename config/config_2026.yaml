@@ -1,0 +1,59 @@
+# Current-market profile: PakWheels listings collected 28 Sep 2026 (Kaggle, research/educational use).
+# Same pipeline and evaluation protocol as config.yaml, different columns and its own output folders.
+seed: 42
+
+dataset:
+  kind: pakwheels_2026
+  label: "Sep 2026"
+  period: "PakWheels listings collected 28 Sep 2026"
+
+paths:
+  raw: data/external/pakwheels_used_cars_2026_clean.csv
+  processed: data/processed/cars_2026_clean.csv
+  reports: reports/sep2026
+  models: models/sep2026
+
+cleaning:
+  price_min: 100000
+  price_max: 44000000     # fixed scope constant: this dataset's 99.5th percentile, rounded (see DATA_CARD)
+  year_min: 1970
+  year_max: 2026
+  mileage_max: 500000
+  cc_min: 600
+  cc_max: 7000
+  dedup: exact
+
+features:
+  categorical: [Make, Car_Model, Transmission, Engine_Type, City]
+  numeric: [Year, Mileage, Engine_Capacity]
+  binary: []
+  equipment_column: null  # this dataset has no equipment list
+  variant_column: Variant # words of the variant text become flags, learned on the training fold only
+  variant_top_k: 60
+  min_frequency: 20
+  numeric_first: true       # numeric columns come first in the matrix, so their positions are fixed
+  monotone: {Mileage: -1}   # more kilometres can never raise the predicted price
+  monotone_models: [xgboost]  # engines that get the constraint. CatBoost supports it but its error rises by about 70% with it, so it is left free
+
+split:
+  test_size: 0.2
+
+cv:
+  n_splits: 5
+  n_repeats: 3
+
+bands:
+  edges: [0, 2500000, 4500000, 8000000, 200000000]
+  labels: ["<2.5M", "2.5-4.5M", "4.5-8M", ">8M"]
+
+models:
+  linear_regression: {}
+  decision_tree: {max_depth: 15, min_samples_leaf: 5}
+  random_forest: {n_estimators: 300, min_samples_leaf: 2}
+
+# The deployed model is a product decision: XGBoost with the mileage constraint. CatBoost cannot take that constraint without
+# its error rising by about 70%, while XGBoost loses about 3%. Differences among the top models are within the fold-to-fold noise.
+deploy_model: xgboost
+
+tuning:
+  trials: {random_forest: 8, xgboost: 15, lightgbm: 15, catboost: 15}

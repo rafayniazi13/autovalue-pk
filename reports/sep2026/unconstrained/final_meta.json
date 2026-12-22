@@ -1,0 +1,85 @@
+{
+  "model": "catboost",
+  "label": "CatBoost",
+  "params": {
+    "iterations": 594,
+    "learning_rate": 0.12768509140252374,
+    "depth": 8,
+    "l2_leaf_reg": 1.3802925113852536
+  },
+  "trained_on_rows": 10483,
+  "trained_date": "2026-12-13",
+  "inner_cv_mae": 440241.1237881529,
+  "feature_columns": [
+    "Make",
+    "Car_Model",
+    "Transmission",
+    "Engine_Type",
+    "City",
+    "Year",
+    "Mileage",
+    "Engine_Capacity",
+    "Variant"
+  ],
+  "nested_cv": {
+    "MAE_mean": 435745.15103520657,
+    "MAE_std": 20335.391491828996,
+    "R2_mean": 0.9373405717068994,
+    "R2_std": 0.011153963361292278,
+    "MedAPE_mean": 6.204974216359903,
+    "Within10_mean": 68.07135725480757
+  },
+  "conformal": {
+    "global_20": {
+      "alpha": 0.2,
+      "mode": "global",
+      "edges": [],
+      "q_log": [
+        0.14617546853790842
+      ]
+    },
+    "global_10": {
+      "alpha": 0.1,
+      "mode": "global",
+      "edges": [],
+      "q_log": [
+        0.2244131770098008
+      ]
+    },
+    "mondrian_20": {
+      "alpha": 0.2,
+      "mode": "mondrian",
+      "edges": [
+        2560565.2671563174,
+        4590276.381982824
+      ],
+      "q_log": [
+        0.2103110068703664,
+        0.11335076016496082,
+        0.11516844221125311
+      ]
+    },
+    "mondrian_10": {
+      "alpha": 0.1,
+      "mode": "mondrian",
+      "edges": [
+        2560565.2671563174,
+        4590276.381982824
+      ],
+      "q_log": [
+        0.2975176722365216,
+        0.16277289440250797,
+        0.1943507787505574
+      ]
+    }
+  },
+  "data_period": "PakWheels listings collected 28 Sep 2026",
+  "environment": {
+    "python": "3.12.10",
+    "scikit-learn": "1.10.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "PyYAML": "6.0.4"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "rows": 15368,
+  "makes": 51,
+  "models": 321,
+  "makes_under_20_rows": 31,
+  "models_under_20_rows": 245,
+  "rows_in_models_under_20": 1090,
+  "case_duplicate_models": [
+    "cj",
+    "ek",
+    "hs"
+  ],
+  "makes_with_3_or_fewer_rows": {
+    "Fiat": 3,
+    "Land Rover": 3,
+    "Datsun": 2,
+    "Bentley": 2,
+    "Master": 2,
+    "Hino": 2,
+    "Chery": 2,
+    "Jinbei": 1,
+    "Sogo": 1,
+    "JMC": 1,
+    "JAC": 1,
+    "JW": 1,
+    "Geely": 1,
+    "Golf": 1,
+    "Chrysler": 1,
+    "Adam": 1
+  },
+  "rows_with_suspect_make": 25,
+  "names_that_are_both_a_make_and_a_model": [
+    "Golf"
+  ]
+}

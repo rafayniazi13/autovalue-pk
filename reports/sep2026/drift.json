@@ -1,0 +1,37 @@
+{
+  "cohort_coarse": {
+    "cohorts": 214,
+    "listings_2026": 5923,
+    "median_ratio": 1.3290421150524776,
+    "weighted_geo_mean_ratio": 1.3089909386379093,
+    "p25_ratio": 1.2434324324324324,
+    "p75_ratio": 1.4030291109362707
+  },
+  "cohort_fine": {
+    "cohorts": 289,
+    "listings_2026": 5905,
+    "median_ratio": 1.326,
+    "weighted_geo_mean_ratio": 1.2999419677868236,
+    "p25_ratio": 1.244,
+    "p75_ratio": 1.4
+  },
+  "old_model_on_2026": {
+    "n_rows": 8672,
+    "median_ratio_actual_over_pred": 1.3773411337397636,
+    "share_underpredicted": 0.9587177121771218,
+    "MAE": 1116309.0252725754,
+    "MSE": 3653638058464.0786,
+    "RMSE": 1911449.2037362852,
+    "R2": 0.8221677766959453,
+    "MAPE": 27.090395688482904,
+    "MedAPE": 27.540428261741802,
+    "Within10": 7.898985239852399,
+    "Within20": 25.44972324723247,
+    "RMSLE": 0.3633175507710894
+  },
+  "old_model_2022_reference": {
+    "note": "same model, grouped 5-fold CV on its own 2022 data",
+    "MedAPE": 5.72,
+    "MAE": 306130
+  }
+}

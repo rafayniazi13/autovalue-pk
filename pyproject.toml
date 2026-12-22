@@ -1,0 +1,14 @@
+[project]
+name = "carprice"
+version = "2.0.0"
+description = "Used-car price prediction for PakWheels listings (AIC354)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = [".", "app"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+extend-exclude = [".venv", "venv", "submission", "tools"]

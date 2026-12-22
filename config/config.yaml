@@ -1,0 +1,49 @@
+# Single source of truth for the pipeline. Change values here, not in code.
+seed: 42
+
+paths:
+  raw: data/cars_raw.csv
+  processed: data/processed/cars_clean.csv
+  reports: reports/may2022
+  models: models/may2022
+
+# Row-level rules: each row is judged on its own, so they are safe before the split.
+cleaning:
+  price_min: 100000
+  price_max: 37500000     # fixed scope constant (was the full-data 99.5th percentile in BASELINE_V1)
+  year_min: 1970
+  year_max: 2022
+  mileage_max: 500000
+  cc_min: 600
+  cc_max: 7000
+  dedup: exact            # none | exact | feature_key  (see docs/DATA_CARD.md)
+
+features:
+  categorical: [Make, Car_Model, Transmission, Engine_Type, Registration, Assembled, Body_Type]
+  numeric: [Year, Mileage, Engine_Capacity, Num_Features]
+  binary: [Is_Registered]
+  equipment_top_k: 10     # equipment flags learned from the TRAINING fold only
+  min_frequency: 20       # rarer categories are pooled into one "infrequent" level
+
+split:
+  test_size: 0.2
+
+cv:
+  n_splits: 5
+  n_repeats: 3
+
+# Price bands (PKR) for per-segment reporting
+bands:
+  edges: [0, 1500000, 3000000, 6000000, 40000000]
+  labels: ["<1.5M", "1.5-3M", "3-6M", ">6M"]
+
+models:
+  linear_regression: {}
+  decision_tree: {max_depth: 15, min_samples_leaf: 5}
+  random_forest: {n_estimators: 300, min_samples_leaf: 2}
+
+# BASELINE_V1 test-set results, as supplied by the project owner (random 80/20 split, seed 42).
+baseline_v1:
+  linear_regression: {MAE: 532812, RMSE: 1598763, R2: 0.8290, CV_R2: 0.8462}
+  decision_tree:     {MAE: 418558, RMSE: 1209903, R2: 0.9021, CV_R2: 0.8893}
+  random_forest:     {MAE: 337144, RMSE: 1139171, R2: 0.9132, CV_R2: 0.9183}

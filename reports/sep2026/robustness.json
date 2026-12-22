@@ -1,0 +1,24 @@
+{
+  "fuzz": {
+    "models": 178,
+    "combinations": 1424,
+    "refused_by_guards": 678,
+    "unexpected_failures": 0,
+    "failures": []
+  },
+  "latency": {
+    "samples": 60,
+    "estimate_ms_median": 11.843599990243092,
+    "explain_ms_median": 37.68660001514945
+  },
+  "fresh_clone": {
+    "commit": "ffa8d41",
+    "source": "a clean copy of the pushed commit (a clone from GitHub failed on the development network with a transfer error)",
+    "install": "pip install -r requirements.txt succeeded in a new virtual environment",
+    "passed": 49,
+    "skipped": 82,
+    "failed": 0,
+    "lint": "All checks passed!",
+    "imports_covered": "every package imported by carprice, app and tests is listed in requirements.txt"
+  }
+}

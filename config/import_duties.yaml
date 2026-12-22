@@ -1,0 +1,87 @@
+# Import landed-cost settings. Every figure below is taken from an official source and carries its source and the date it was read.
+# Rules change with each budget and notification: check the source again before relying on a number, and edit it here if it changed.
+
+fx:
+  date: "2026-12-11"
+  source: "State Bank of Pakistan, mark-to-market revaluation exchange rates (ready), 11 Dec 2026, https://www.sbp.org.pk/economic-data/mark-to-market-revaluation-exchange-rate"
+  rates:                       # PKR per 1 unit of the currency
+    USD: 276.2646
+    EUR: 299.1945
+    JPY: 1.7153
+    GBP: 358.1080
+    AUD: 180.3041
+    CAD: 192.5323
+    AED: 75.2180
+    SAR: 73.5783
+    SGD: 213.2247
+    MYR: 66.2426
+    CNY: 41.3721
+    KRW: 0.2083
+    THB: 8.1470
+  countries:                   # where people commonly buy cars from, and the currency used there
+    Japan: JPY
+    United Arab Emirates: AED
+    United Kingdom: GBP
+    United States: USD
+    Germany or another euro country: EUR
+    Canada: CAD
+    Australia: AUD
+    South Korea: KRW
+    China: CNY
+    Thailand: THB
+    Malaysia: MYR
+    Singapore: SGD
+    Saudi Arabia: SAR
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Route 1: used cars sent by overseas Pakistanis as a gift or on transfer of residence (the personal baggage scheme was
+# removed by S.R.O. 61(I)/2026 on 15 Jan 2026). Duty and taxes are a fixed US$ amount by engine size (S.R.O. 577(I)/2005).
+# The amounts for 1,301 to 1,800 cc were DELETED from 1 July 2023 by S.R.O. 771(I)/2023 (primary source, read 13 Dec 2026),
+# although the FBR "Vehicles" web page still lists them. Above 1,300 cc Customs assesses duty on the car's value instead.
+overseas_scheme:
+  source: "S.R.O. 577(I)/2005 as amended (562(I)/2014, 1175(I)/2015, 771(I)/2023), https://download1.fbr.gov.pk/SROs/20236271661053443sro-771(I)2023.pdf; S.R.O. 61(I)/2026 (Ministry of Commerce); eligibility conditions as summarised by mytaxcalculator.pk, reviewed 10 Nov 2026"
+  retrieved: "2026-12-13"
+  max_car_age_years: 3              # counted from 1 January of the year after manufacture to the shipping date
+  depreciation_pct_per_month: 1.0   # 1% per full month, same counting
+  depreciation_cap_pct: 60
+  engine_classes:                   # (upper engine size in cc, duty and taxes in US$); nothing above 1,300 cc since 1 Jul 2023
+    - {max_cc: 800, usd: 4800}
+    - {max_cc: 1000, usd: 6000}
+    - {max_cc: 1300, usd: 13200}
+  asian_makes: [Toyota, Honda, Suzuki, Nissan, Mitsubishi, Mazda, Subaru, Daihatsu, Lexus, Hyundai, KIA, Isuzu, Datsun, Proton, Changan, Haval, BYD, Geely, Chery, JAC, FAW, DFSK]
+  conditions:                       # shown on the page; not checked by it
+    - "You must be a Pakistani living abroad (including dual nationals) with at least 850 days abroad in the last three years."
+    - "One car every 850 days (it was 700 until 15 Jan 2026)."
+    - "Gift: only to close family in Pakistan. Transfer of residence: the car must come from the country you live in, shipped within 120 days of your arrival."
+    - "Duty is paid from money sent from abroad; the car cannot be sold or transferred for one year."
+
+# New Energy Vehicles Adoption Levy (Finance Act 2025, section 13): a share of customs value plus duties and taxes, charged on
+# imported petrol, diesel and hybrid cars (not electric). 1% below 1,300 cc, 2% from 1,300 to 1,800 cc. No rate is published for larger engines.
+nev_levy:
+  source: "Finance Act 2025 s.13, as summarised by mytaxcalculator.pk (reviewed 10 Nov 2026)"
+  bands:
+    - {lt_cc: 1300, pct: 1}
+    - {le_cc: 1800, pct: 2}
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Routes 2 and 3: commercial import of a used car (any age since 1 July 2026) and new cars. Duties are percentages of the
+# customs value. Only rates that could be confirmed are pre-filled; two depend on the tariff line and the importer's tax status and
+# must be entered by the user: customs duty and import income tax (withholding).
+percent_routes:
+  retrieved: "2026-12-13"
+  sales_tax_pct: 18                 # standard rate on imports
+  regulatory_duty_general_pct: 8    # S.R.O. 1064(I)/2026: 8% on most passenger-car lines (new, and used above 1,300 cc)
+  regulatory_duty_special_pct: 20   # S.R.O. 1064(I)/2026: 20% on 4x4 SUVs, all-terrain vehicles and the "other" lines
+  commercial_used_extra_rd_pct: 30  # S.R.O. 1065(I)/2026: extra 30% on commercial import of used cars, in addition to the above
+  acd:                              # S.R.O. 1063(I)/2026 (from 1 Jul 2026): 2% on goods in the 20% customs-duty slab, 4% on 25% and higher slabs
+    slab20_pct: 2
+    slab25_plus_pct: 4
+  fed_by_engine:                    # Budget 2026-27 as reported by PakWheels (secondary): FED on cars above 2,000 cc; edit if the notification differs
+    - {above_cc: 2000, up_to_cc: 3000, pct: 30}
+    - {above_cc: 3000, pct: 40}
+  sources:
+    - "S.R.O. 1065(I)/2026, 30 Jun 2026 (primary): https://download1.fbr.gov.pk/SROs/202663020651815SRO1065.pdf"
+    - "S.R.O. 1064(I)/2026, 30 Jun 2026 (primary): https://download1.fbr.gov.pk/SROs/202663017637155381064-2026.pdf"
+    - "S.R.O. 1063(I)/2026, 30 Jun 2026: https://download1.fbr.gov.pk/SROs/20266301763307131063-2026.pdf (rates as summarised by PakWheels and UKA Japan)"
+    - "Ministry of Commerce office memorandum, 30 Oct 2026: the five-year age limit on commercial used-car imports stands removed from 1 Jul 2026 (reported by ProPakistani, PakWheels, Samaa)"
+    - "Customs Tariff (First Schedule) for the customs duty of your tariff line: https://www.fbr.gov.pk/categ/customs-tariff/51149/70853/131188"

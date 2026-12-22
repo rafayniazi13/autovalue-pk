@@ -1,0 +1,71 @@
+{
+  "input": {
+    "Make": "Suzuki",
+    "Car_Model": "Khyber",
+    "Transmission": "Manual",
+    "Engine_Type": "Petrol",
+    "City": "Karachi",
+    "Year": 1996,
+    "Mileage": 145000.0,
+    "Engine_Capacity": 1000.0,
+    "Variant": "GA"
+  },
+  "base_price": 3349358.1748773437,
+  "prediction": 384386.875,
+  "steps": [
+    {
+      "feature": "Year",
+      "value": "1996",
+      "effect_pct": -61.97140024127907,
+      "effect_pkr": -2075644.779781241
+    },
+    {
+      "feature": "Transmission",
+      "value": "Manual",
+      "effect_pct": -43.03006809766531,
+      "effect_pkr": -548080.1715796188
+    },
+    {
+      "feature": "Engine size",
+      "value": "1,000",
+      "effect_pct": -24.658632899751108,
+      "effect_pkr": -178931.47937188915
+    },
+    {
+      "feature": "City",
+      "value": "Karachi",
+      "effect_pct": -14.185628649994719,
+      "effect_pkr": -77553.22110368306
+    },
+    {
+      "feature": "Make",
+      "value": "Suzuki",
+      "effect_pct": -10.91445656155161,
+      "effect_pkr": -51205.12090102688
+    },
+    {
+      "feature": "Model",
+      "value": "Khyber",
+      "effect_pct": -4.053363370484786,
+      "effect_pkr": -16940.805305329675
+    },
+    {
+      "feature": "Mileage",
+      "value": "145,000",
+      "effect_pct": -3.6036060647920642,
+      "effect_pkr": -14450.589935564378
+    },
+    {
+      "feature": "Fuel type",
+      "value": "Petrol",
+      "effect_pct": -0.4830731640721564,
+      "effect_pkr": -1867.333841243002
+    },
+    {
+      "feature": "All other features",
+      "value": "",
+      "effect_pct": -0.0764609984977227,
+      "effect_pkr": -294.1345066977083
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "input": {
+    "Make": "Toyota",
+    "Car_Model": "Premio",
+    "Transmission": "Automatic",
+    "Engine_Type": "Petrol",
+    "Registration": "Islamabad",
+    "Assembled": "Imported",
+    "Body_Type": "Unknown",
+    "Year": 2007,
+    "Mileage": 200000.0,
+    "Engine_Capacity": 1800.0,
+    "Num_Features": 13,
+    "Is_Registered": 1,
+    "Features": "AM/FM Radio|Air Bags|Air Conditioning|Alloy Rims|CD Player|Cassette Player|CoolBox|Cruise Control|Keyless Entry|Power Locks|Power Mirrors|Power Steering|Power Windows"
+  },
+  "base_price": 2260896.1165483138,
+  "prediction": 3166036.528514074,
+  "steps": [
+    {
+      "feature": "Year",
+      "value": "2007",
+      "effect_pct": -26.118167433442107,
+      "effect_pkr": -590504.894397954
+    },
+    {
+      "feature": "Model",
+      "value": "Premio",
+      "effect_pct": 29.93063035060246,
+      "effect_pkr": 499958.92141703796
+    },
+    {
+      "feature": "Assembly",
+      "value": "Imported",
+      "effect_pct": 13.025378032959578,
+      "effect_pkr": 282696.4410923142
+    },
+    {
+      "feature": "Engine size",
+      "value": "1,800",
+      "effect_pct": 12.734739026638774,
+      "effect_pkr": 312389.20810568007
+    },
+    {
+      "feature": "Mileage",
+      "value": "200,000",
+      "effect_pct": -10.00377453069028,
+      "effect_pkr": -276648.06153700314
+    },
+    {
+      "feature": "Make",
+      "value": "Toyota",
+      "effect_pct": 9.464793972486607,
+      "effect_pkr": 235558.7258212329
+    },
+    {
+      "feature": "Transmission",
+      "value": "Automatic",
+      "effect_pct": 6.448580648344171,
+      "effect_pkr": 175681.74290895695
+    },
+    {
+      "feature": "Registration city",
+      "value": "Islamabad",
+      "effect_pct": 4.859957691117711,
+      "effect_pkr": 140940.19214804797
+    },
+    {
+      "feature": "All other features",
+      "value": "",
+      "effect_pct": 4.112771957918611,
+      "effect_pkr": 125068.1364074531
+    }
+  ]
+}

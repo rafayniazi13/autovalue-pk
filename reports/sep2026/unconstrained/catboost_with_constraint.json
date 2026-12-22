@@ -1,0 +1,9 @@
+{
+  "note": "One-off result from the first retraining attempt (CatBoost with a monotonic constraint on mileage, nested grouped 5-fold CV, same folds). The run was replaced by the XGBoost run; the numbers are copied from that run's final_meta.json.",
+  "MAE_mean": 747729,
+  "MAE_std": 33437,
+  "R2_mean": 0.873,
+  "MedAPE_mean": 12.4,
+  "Within10_mean": 37.5,
+  "unconstrained_for_comparison": {"MAE_mean": 435745, "R2_mean": 0.937, "MedAPE_mean": 6.2}
+}

@@ -1,0 +1,28 @@
+{
+  "models_checked": 33,
+  "min_listings": 60,
+  "mileage": {
+    "models_tested": 33,
+    "violations": 0,
+    "tolerance_pct": 2.0
+  },
+  "year": {
+    "year_pairs_tested": 234,
+    "violations": 1,
+    "drop_threshold_pct": 5.0
+  },
+  "violations": [
+    {
+      "check": "year",
+      "model": "Honda|Civic",
+      "year": [
+        2001,
+        2002
+      ],
+      "price": [
+        2003460,
+        1857067
+      ]
+    }
+  ]
+}

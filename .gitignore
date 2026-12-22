@@ -1,0 +1,23 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+models/**/*.pkl
+!models/*/final_model.pkl
+.pytest_cache/
+.ruff_cache/
+**/_nested_cache/
+.vscode/
+.streamlit/secrets.toml
+.env
+*.log
+data/*.csv
+!data/README.md
+data/processed/
+data/external/
+**/parse_audit_sample.csv
+# local submission material (report, viva guide, slides) and the builders for it: not part of the product
+submission/
+tools/
+# legacy baseline-v1 report assets (recoverable from the baseline-v1 tag)
+report/
