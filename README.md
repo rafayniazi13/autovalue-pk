@@ -79,3 +79,7 @@ The original prototype is the git tag `baseline-v1`. Changes are listed in `CHAN
 
 See `docs/MODEL_CARD.md` and `docs/DATA_CARD.md` for details. The listing data belongs to PakWheels and its users and is used under
 the Kaggle authors' research and educational licences.
+
+## Data and model use
+
+For research and educational use only. The models and reports are derived from third-party PakWheels listings; see [data/README.md](data/README.md) for sources.
